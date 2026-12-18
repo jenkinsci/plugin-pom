@@ -96,6 +96,8 @@ You can set the `ban-junit4-imports.skip` property to `false` if your tests are 
 This will prevent imports of JUnit 4 classes in your code to ensure newly added or improved tests do not reintroduce JUnit 4 (e.g., out of habit or from IDE import autocompletion).
 Note that this will only address _imports_ of JUnit 4 in your code, and not uses from dependencies, or even use of fully qualified class names.
 
+Similarly, you can set the `ban-acegi-security.skip` property to `false` once your plugin has moved from the deprecated Acegi Security API (`org.acegisecurity.*`) to Spring Security (`org.springframework.security.*`), so the old imports don't come back.
+
 ## Running Benchmarks
 
 To run JMH benchmarks from JUnit tests, activate the `benchmark`

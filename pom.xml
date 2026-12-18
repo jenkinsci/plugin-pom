@@ -175,6 +175,9 @@
     <!-- Set to false to enable enforcer banning StaplerRequest, StaplerResponse and javax.servlet.* imports -->
     <ban-deprecated-stapler.skip>true</ban-deprecated-stapler.skip>
 
+    <!-- Set to false to enable enforcer banning org.acegisecurity.* imports -->
+    <ban-acegi-security.skip>true</ban-acegi-security.skip>
+
     <!-- Set to false to verify that dependencyManagement and property overrides still make sense -->
     <banObsoleteDependencyOverrides.skip>true</banObsoleteDependencyOverrides.skip>
 
@@ -775,6 +778,24 @@
                 </RestrictImports>
               </rules>
               <skip>${ban-deprecated-stapler.skip}</skip>
+            </configuration>
+          </execution>
+          <execution>
+            <id>check-acegi-security-imports</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <phase>process-sources</phase>
+            <configuration>
+              <rules>
+                <RestrictImports>
+                  <reason>Use Spring Security (org.springframework.security.*) instead of Acegi Security (org.acegisecurity.*)</reason>
+                  <bannedImports>
+                    <bannedImport>org.acegisecurity.**</bannedImport>
+                  </bannedImports>
+                </RestrictImports>
+              </rules>
+              <skip>${ban-acegi-security.skip}</skip>
             </configuration>
           </execution>
         </executions>
